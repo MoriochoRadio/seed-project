@@ -240,7 +240,7 @@ Total raw scale: **105 videos** (VISEM-Tracking 20 · VISEM 85), ~**29,000** ann
 | Motility analysis | **VISEM** (original) | SimulaMet · OsloMet (2019) | Microscopy video + motility measurements (CSV), 85 participants |
 | Morphology analysis | **MHSMA** | Javadi & Mirroshandel (2019) | Sperm crop images (128×128) 1,540 + labels for 4 parts |
 
-- **VISEM family** — published in *Nature Scientific Data* · CC BY 4.0. Adopted as an international standard (MediaEval) → comparable under the same conditions as world-leading research.
+- **VISEM family** — published in *Nature Scientific Data* · CC BY 4.0. Adopted as an international standard (MediaEval) → comparable with world-leading research on the same public data.
 - **MHSMA** — a standard benchmark for sperm morphology analysis. Its unstained microscopy condition matches real analysis videos.
 
 ## ⚙️ Model Flow
@@ -267,7 +267,7 @@ Total raw scale: **105 videos** (VISEM-Tracking 20 · VISEM 85), ~**29,000** ann
 | **Detection** | mAP@50 | **0.677** | ≥ 0.65 | Rate of correctly detecting sperm at the right location |
 | **Morphology** | Mean AUC | **0.727** | ≥ 0.72 | Ability to distinguish normal/abnormal per sperm part |
 
-- Motility MAE 6.90 %p — a **0.41 %p reduction vs. the prior best under the same conditions, motilitAI (7.31 %p)** (5-Fold CV).
+- Motility MAE 6.90 %p — **0.41 %p lower than motilitAI (7.31 %p)**, a prior study on the same public data (this system uses 5-Fold CV; the data split differs from the prior study).
 - Both the detection and morphology models exceeded their targets.
 
 <p align="center"><img src="docs/images/performance_motility.png" width="780" alt="Motility performance — MAE comparison"></p>
@@ -523,10 +523,10 @@ The whole project's schedule, artifacts, and issues were shared and tracked via 
 YOLO11 rapidly detects small sperm frame by frame, and ByteTrack recovers each sperm's identity and trajectory purely through detection-box association rules, with no extra training. Those trajectories are what make kinematic metrics such as VCL and VSL computable. → [Appendix — 4 AI models & training](#appendix)
 
 **Q2. Why a Ridge + RandomForest ensemble for motility prediction?**
-The task is regressing kinematic features from the tracked trajectories onto VISEM's clinical motility values, and averaging the two models stabilizes the prediction. The result was an MAE of 6.90 %p, lower than motilitAI (7.31 %p), the prior study under identical conditions. → [Model Performance](#-model-performance)
+The task is regressing kinematic features from the tracked trajectories onto VISEM's clinical motility values, and averaging the two models stabilizes the prediction. The result was an MAE of 6.90 %p, lower than motilitAI (7.31 %p), a prior study on the same public data. → [Model Performance](#-model-performance)
 
 **Q3. Why choose the VISEM family and MHSMA as datasets?**
-The VISEM family is a standard dataset published in *Nature Scientific Data* and adopted by MediaEval, enabling comparison with the world's best research under identical conditions; MHSMA is the standard benchmark for morphology analysis whose unstained, microscope conditions match our actual analysis videos. → [Dataset Description](#-dataset-description)
+The VISEM family is a standard dataset published in *Nature Scientific Data* and adopted by MediaEval, enabling comparison with world-leading research on the same public data; MHSMA is the standard benchmark for morphology analysis whose unstained, microscope conditions match our actual analysis videos. → [Dataset Description](#-dataset-description)
 
 **Q4. Why analyze only 5 seconds (250 frames) instead of the whole video?**
 Motility and CASA statistics converge stably even over short segments, and clinical CASA likewise analyzes short fields, so this choice secures both speed and consistency. → [Appendix — Confidence score · Video normalization · 5-second analysis](#appendix)
