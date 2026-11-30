@@ -9,9 +9,9 @@ EfficientNet-B3 기반 정자 형태 분석 모듈 (v3)
   - Early Stopping (Epoch 31)
 
 성능:
-  MHSMA 테스트셋 AUC: 0.725 (head 0.677 / acrosome 0.711 /
+  MHSMA 테스트셋 AUC: 0.727 (head 0.677 / acrosome 0.711 /
                                vacuole 0.767 / tail 0.752)
-  VISEM 실제 적용:    정상 형태율 ~8-12% (v2 대비 현실적)
+  VISEM 실제 적용:    정상 형태율 16.3% (v2 0.5% 대비 현실적, KKITS 2026 논문)
 
 주의:
   MHSMA(학습) ↔ VISEM(적용) 도메인 차이 존재
@@ -94,8 +94,8 @@ class MorphologyAnalyzer:
                 std=[0.5, 0.5, 0.5]),
         ])
         print(f"✅ MorphologyAnalyzer v3 로드 완료: {model_path}")
-        print(f"   MHSMA AUC: 0.725 / "
-              f"VISEM 정상형태율: ~8-12% (현실적)")
+        print(f"   MHSMA AUC: 0.727 / "
+              f"VISEM 정상형태율: 16.3% (현실적)")
 
     def _to_tensor(self, crop: np.ndarray) -> torch.Tensor:
         """YOLO 크롭 이미지 → (3,128,128) 정규화 텐서 (배치 stack용)."""
