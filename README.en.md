@@ -145,6 +145,6 @@ python app.py                       # http://localhost:8080
 | CM | Ji Seung-hyun | Data collection · preprocessing |
 | QA | Seo Hyeon-jun | Sperm detection model |
 | **ENG1** | **Kim Tae-kyoung** | **Morphology analysis model · module integration (shared)** |
-| ENG2 | Kim Hye-hyeon | Web page |
+| ENG2 | Kim Hye-hyeon | Web pages (upload · result report) · module integration (shared) · annotated analysis video · deployment |
 
 <sub>Faculty advisor Prof. Song Gi-won · Konyang University, Dept. of Medical IT Engineering, 2026-1 Convergence Capstone Design I · MIT License</sub>
