@@ -457,6 +457,8 @@ a:hover { color: var(--color-blue-dark); }
     margin-top: 16px;
 }
 
+.file-info[hidden] { display: none !important; }
+
 .file-icon { font-size: 24px; color: var(--color-primary); }
 
 .file-detail { flex: 1; }
